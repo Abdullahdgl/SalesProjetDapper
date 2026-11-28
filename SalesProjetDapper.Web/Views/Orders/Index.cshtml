@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Siparişler";
+}
+
+<h3>Sipariş Listesi </h3>
+
+<div>
+    <input type="text" id="search" placeholder="Sipariş no veya müşteri" />
+    <input type="date" id="fromDate" />
+    <input type="date" id="toDate" />
+    <select id="cityId">
+        <option value="">Tüm şehirler</option>
+    </select>
+    <select id="status">
+        <option value="">Tüm durumlar</option>
+        <option>Completed</option>
+        <option>Shipped</option>
+        <option>Pending</option>
+        <option>Cancelled</option>
+    </select>
+    <input type="number" id="minAmount" placeholder="Min tutar" />
+    <input type="number" id="maxAmount" placeholder="Max tutar" />
+    <button type="button" id="applyFilters" >Filtreler</button>
+</div>
+
+<hr />
+
+<table id="ordersTable">
+    <thead>
+        <tr>
+            <th data-sort="OrderNumber">Sipariş no</th>
+            <th data-sort="CustomerName">Müşteri</th>
+            <th data-sort="CityName">Şehir</th>
+            <th data-sort="OrderDate">Tarih</th>
+            <th data-sort="TotalAmount">Tutar</th>
+            <th>Ödeme</th>
+            <th data-sort="Status">Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+    <p id="pageInfo">----</p>
+    <button type="button" id="prevPage">Önceki</button>
+    <button type="button" id="nextPage">Sonraki</button>
+
+@section Scripts{
+    <script>
+        document.addEventListener("DOMContentLoaded",()=> SalesPulse.orders());
+    </script>
+}

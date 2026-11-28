@@ -20,6 +20,16 @@
         return `${yil}-${ay}-${gun}`;
     }
 
+    function qs(obj) {
+        const p = new URLSearchParams();
+        Object.entries(obj).forEach(([k, v]) => {
+            if (v !== "" && v != null) p.set(k, v);
+        });
+        return p.toString();
+        }
+
+
+
     const cizimler = {};
 
     //----------------
@@ -102,5 +112,77 @@
         document.getElementById("applyRange").addEventListener("click", yukle);
         await yukle();
     }
-    return { dashboard };  
+
+    async function orders() {
+        let page = 1;
+        let sortColumn = "OrderDate";
+        let sortDirection = "DESC";
+        const tbody = document.querySelector("#ordersTable tbody");
+
+        const cities = await fetch("/Orders/Cities").then(r => r.json());
+        const citySelect = document.getElementById("cityId");
+        cities.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.name;
+            citySelect.appendChild(opt);
+        });
+
+        function filter() {
+            return {
+                search: document.getElementById("search").value,
+                fromDate: document.getElementById("fromDate").value,
+                toDate: document.getElementById("toDate").value,
+                cityId: document.getElementById("cityId").value,
+                status: document.getElementById("status").value,
+                minAmount: document.getElementById("minAmount").value,
+                maxAmount: document.getElementById("maxAmount").value,
+                sortColumn,
+                sortDirection,
+                page,
+                pageSize: 25
+            };
+        }
+
+        async function load() {
+            const result = await fetch("/Orders/Search?" + qs(filter())).then(r => r.json());
+            tbody.innerHTML = result.items.map(o =>
+                "<tr>" +
+                "<td>" + o.orderNumber + "</td>" +
+                "<td>" + o.customerName + "</td>" +
+                "<td>" + o.cityName + "</td>" +
+                "<td>" + new Date(o.orderDate).toLocaleString("tr-TR") + "</td>" +
+                "<td>" + para(o.totalAmount) + "</td>" +
+                "<td>" + o.paymentMethod + "</td>" +
+                "<td>" + o.status + "</td>" +
+                "</tr>"
+            ).join("");
+            document.getElementById("pageInfo").textContent =
+                result.page + " / " + (result.totalPages || 1) + " . " + sayi(result.totalCount) + " kayıt";
+        }
+
+        document.getElementById("applyFilters").addEventListener("click", () => {
+            page = 1;
+            load();
+        });
+
+        document.getElementById("prevPage").addEventListener("click", () => {
+            if (page > 1) { page--; load(); }
+        });
+        document.getElementById("nextPage").addEventListener("click", () => {
+            page++;
+            load();
+        });
+
+        document.querySelectorAll("#ordersTable th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const col = th.dataset.sort;
+                sortDirection = sortColumn === col && sortDirection === "DESC" ? "ASC" : "DESC";
+                sortColumn = col;
+                load();
+            });
+        });
+        await load();
+    }
+    return { dashboard, orders };  
 })();
