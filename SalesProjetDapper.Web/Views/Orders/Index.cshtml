@@ -21,6 +21,7 @@
     <input type="number" id="minAmount" placeholder="Min tutar" />
     <input type="number" id="maxAmount" placeholder="Max tutar" />
     <button type="button" id="applyFilters" >Filtreler</button>
+    <button type="button" id="exportCsv">CSV indir</button>
 </div>
 
 <hr />
@@ -44,6 +45,13 @@
     <p id="pageInfo">----</p>
     <button type="button" id="prevPage">Önceki</button>
     <button type="button" id="nextPage">Sonraki</button>
+
+    <div id="orderModal" hidden>
+        <h3 id="modalTitle">Detay</h3>
+        <div id="modalBody"></div>
+        <button type="button" id="closeModal">Kapat</button>
+    </div>
+
 
 @section Scripts{
     <script>

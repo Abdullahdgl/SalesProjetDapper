@@ -147,7 +147,7 @@
         async function load() {
             const result = await fetch("/Orders/Search?" + qs(filter())).then(r => r.json());
             tbody.innerHTML = result.items.map(o =>
-                "<tr>" +
+                "<tr class='clickable' data-id='" + o.orderId + "'>" + 
                 "<td>" + o.orderNumber + "</td>" +
                 "<td>" + o.customerName + "</td>" +
                 "<td>" + o.cityName + "</td>" +
@@ -159,6 +159,10 @@
             ).join("");
             document.getElementById("pageInfo").textContent =
                 result.page + " / " + (result.totalPages || 1) + " . " + sayi(result.totalCount) + " kayıt";
+
+            tbody.querySelectorAll("tr").forEach(tr => {
+                tr.addEventListener("click", () => openDetail(tr.dataset.id));
+            });
         }
 
         document.getElementById("applyFilters").addEventListener("click", () => {
@@ -180,7 +184,33 @@
                 sortDirection = sortColumn === col && sortDirection === "DESC" ? "ASC" : "DESC";
                 sortColumn = col;
                 load();
+
             });
+        });
+        async function openDetail(id) {
+            const d = await fetch("/Orders/Detail/" + id).then(r => r.json());
+            const h = d.header;
+            document.getElementById("modalTitle").textContent = h.orderNumber;
+            document.getElementById("modalBody").innerHTML =
+                "<p>" + h.customerName + " . " + h.email + " . " + h.cityName + "</p>" +
+                "<p>" + new Date(h.orderDate).toLocaleString("tr-TR") + " . " + h.status + " . " +
+                h.paymentMethod + " . " + para(h.totalAmount) + "</p>" +
+            "<table><thead><tr><th>Ürün</th><th>Kategori</th><th>Adet</th><th>Birim</th><th>Toplam</th></tr></thead><tbody>"  +
+                d.lines.map(l =>
+                    "<tr><td>" + l.productName + "</td><td>" + l.categoryName + "</td><td>" +
+                    l.quantity + "</td><td>" + para(l.unitPrice) + "</td><td>" + para(l.lineTotal) +
+                    "</td></tr>"
+                ).join("") +
+                "</tbody></table>";
+            document.getElementById("orderModal").hidden = false;
+        }
+
+        document.getElementById("closeModal").addEventListener("click", () => {
+            document.getElementById("orderModal").hidden = true;
+        });
+
+        document.getElementById("exportCsv").addEventListener("click", () => {
+            window.location = "/Orders/Export?" + qs(filter());
         });
         await load();
     }

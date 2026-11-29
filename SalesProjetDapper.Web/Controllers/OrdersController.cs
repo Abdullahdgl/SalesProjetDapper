@@ -30,5 +30,21 @@ namespace SalesProjetDapper.Web.Controllers
 			return Json(cities);
 		}
 
+
+		[HttpGet]
+		public async Task<IActionResult> Detail(long id, CancellationToken ct)
+		{
+			var payload = await _orderService.GetByIdAsync(id, ct);
+			if (payload is null)
+				return NotFound();
+			return Json(payload);
+		}
+		[HttpGet]
+		public async Task<IActionResult> Export([FromQuery] OrderFilter orderFilter, CancellationToken ct)
+		{
+			var bytes = await _orderService.ExportCsvAsync(orderFilter, ct);
+			return File(bytes, "text/csv; charset=utf-8", "siparisler.csv");
+		}
+
 	}
 }
