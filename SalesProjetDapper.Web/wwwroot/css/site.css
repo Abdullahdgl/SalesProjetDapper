@@ -20,3 +20,30 @@ html {
 body {
   margin-bottom: 60px;
 }
+.chart-box {
+    position: relative;
+    max-width: 520px;
+    height: 240px;
+    margin-bottom: 1.5rem;
+}
+
+    .chart-box.kucuk {
+        max-width: 280px;
+        height: 200px;
+    }
+
+    .chart-box.genis {
+        max-width: 720px;
+        height: 260px;
+    }
+
+table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+th, td {
+    padding: 4px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}

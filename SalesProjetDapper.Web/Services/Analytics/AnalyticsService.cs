@@ -43,7 +43,8 @@ namespace SalesProjetDapper.Web.Services.Analytics
 				DistinctCustomers = current.Dictinct,
 				RepeatCustomers = current.Repeat,
 				RepeatRate = Rate(current.Repeat, current.Dictinct),
-				PreviousDistinctCustomers= previous.Repeat,
+				PreviousDistinctCustomers= previous.Dictinct,
+				PreviousRepeatCustomers = previous.Repeat,
 				PreviousRepeatRate = Rate(previous.Repeat, previous.Dictinct),
 			};
 
@@ -55,12 +56,12 @@ namespace SalesProjetDapper.Web.Services.Analytics
 			const string sql = """
 				SELECT
 				  COUNT(*) AS DistinctCustomers,
-				  ISNULL(SUM(CASE WHEN Cnt >= 2 THEN 1 ELSE 0 END) AS RepeatCustomers
+				  ISNULL(SUM(CASE WHEN Cnt >= 2 THEN 1 ELSE 0 END),0) AS RepeatCustomers
 				  FROM(
 				  SELECT CustomerId, COUNT(*) AS Cnt
 				  FROM dbo.Orders
-				  WHERE OrderDate => @From AND OrderDate < DATEADD(DAY,1,@To)
-				   AND Status IN (`Completed`, `Shipped`)
+				  WHERE OrderDate >= @From AND OrderDate < DATEADD(DAY,1,@To)
+				   AND Status IN ('Completed', 'Shipped')
 				   GROUP BY CustomerId
 				   ) x;
 
@@ -97,11 +98,11 @@ namespace SalesProjetDapper.Web.Services.Analytics
 				SELECT TOP (@Top)
 				 c.Name AS Name,
 				 SUM(o.TotalAmount) AS Revenue,
-				 COUNT(*) AS Qantity
+				 COUNT(*) AS Quantity
 				FROM dbo.Orders o
 				INNER JOIN dbo.Cities c ON c.CityId = o.CityId
-				WHERE o.OrderDate => @From AND o.OrderDate < DATEADD(DAY,1,@To)
-				 AND o.Status IN (`Completed`, `Shipped`)
+				WHERE o.OrderDate >= @From AND o.OrderDate < DATEADD(DAY,1,@To)
+				 AND o.Status IN ('Completed', 'Shipped')
 				GROUP BY c.Name
 				ORDER BY Revenue DESC;
 				""";
@@ -118,12 +119,13 @@ namespace SalesProjetDapper.Web.Services.Analytics
 			const string sql = """
 				SELECT TOP (@Top)
 				 p.Name AS Name,
-				 SUM(od.LineTotal) AS Quantity
+				 SUM(od.LineTotal) AS Revenue,
+				 SUM(od.Quantity) AS Quantity
 				FROM  dbo.OrderDetails od
 				INNER JOIN dbo.Orders o ON o.OrderId = od.OrderId
-				INNER JOIN dbo.Prodcuts p ON p.ProductId = od.ProductId
+				INNER JOIN dbo.Products p ON p.ProductId = od.ProductId
 				WHERE o.OrderDate >= @From AND o.OrderDate < DATEADD(DAY,1,@To)
-				 AND o.Status IN (`Completed`,`Shipped`)
+				 AND o.Status IN ('Completed','Shipped')
 				GROUP BY p.Name
 				ORDER BY Quantity DESC, Revenue DESC;
 				""";
@@ -148,7 +150,7 @@ namespace SalesProjetDapper.Web.Services.Analytics
 				INNER JOIN dbo.Products p ON p.ProductId = od.ProductId
 				INNER JOIN dbo.Categories cat ON cat.CategoryId = p.CategoryId
 				WHERE o.OrderDate >= @From AND o.OrderDate < DATEADD(DAY,1,@To)
-				 AND o.Status IN (`Completed`,`Shipped`)
+				 AND o.Status IN ('Completed','Shipped')
 				GROUP BY cat.Name, YEAR(o.OrderDate), MONTH(o.OrderDate)
 				ORDER BY [Year], [Month], cat.Name;
 				""";

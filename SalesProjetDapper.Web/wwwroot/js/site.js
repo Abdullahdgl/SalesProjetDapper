@@ -214,5 +214,86 @@
         });
         await load();
     }
-    return { dashboard, orders };  
+
+
+
+    async function analytics() {
+        const fromEl = document.getElementById("fromDate");
+        const toEl = document.getElementById("toDate");
+        const bugun = new Date();
+        const onIkiAyOnce = new Date(bugun.getFullYear(), bugun.getMonth() - 11, 1);
+        if (fromEl && !fromEl.value) fromEl.value = TarihYazi(onIkiAyOnce);
+        if (toEl && !toEl.value) toEl.value = TarihYazi(bugun);
+
+        async function yukle() {
+            const data = await fetch("/Analytics/Data?from=" + fromEl.value + "&to=" + toEl.value)
+                .then(r => r.json());
+            const r = data.repeatCustomers;
+            document.getElementById("repeatRate").textContent = "%" + r.repeatRate;
+            document.getElementById("prevRepeatRate").textContent = "%" + r.previousRepeatRate;
+            document.getElementById("repeatHint").textContent = sayi(r.repeatCustomers) + " / " + sayi(r.distinctCustomers) + " Müşteri";
+            document.getElementById("prevHint").textContent = sayi(r.previousRepeatCustomers) + " / " + sayi(r.previousDistinctCustomers) + " müşteri";
+            const tekSefer = Math.max(0, (r.distinctCustomers || 0) - (r.repeatCustomers || 0));
+
+            document.getElementById("topCustomers").innerHTML = data.topCustomers.map(c => "<tr><td>" + c.fullName + "</td><td>" + c.cityName + "</td><td>" +
+                sayi(c.orderCount) + "</td><td>" + para(c.revenue) + "</td></tr>").join("");
+
+            document.getElementById("topProducts").innerHTML = data.topProducts.map(p =>
+                "<tr><td>" + p.name + "</td><td>" + sayi(p.quantity) + "</td><td>" + para(p.revenue) + "</td></tr>"
+            ).join("");
+
+            ciz("repeatChart", {
+                type: "doughnut",
+                data: {
+                    labels: ["Tekrar Eden", "Tek Sefer"],
+                    datasets: [{ data: [r.repeatCustomers, tekSefer] }]
+                },
+                options: { maintainAspectRatio: false }
+            });
+
+            const ilkOn = data.topCustomers.slice(0, 10);
+            ciz("topCustomersChart", {
+                type: "bar",
+                data: {
+                    labels: ilkOn.map(x => x.fullName),
+                    datasets: [{ label: "Ciro", data: ilkOn.map(x => x.revenue) }]
+                },
+                options: { indexAxis: "y", maintainAspectRatio: false }
+            });
+
+
+            ciz("cityChart", {
+                type: "bar",
+                data: {
+                    labels: data.topCities.slice(0,8).map(x => x.name),
+                    datasets: [{ label: "Ciro", data: data.topCities.slice(0,8).map(x => x.revenue) }]
+                },
+                options: { maintainAspectRatio: false }
+            });
+
+            const cats = [...new Set(data.categoryMonthly.map(x => x.categoryName))].slice(0, 6);
+            const labels = [... new Set(data.categoryMonthly.map(x => x.label))];
+
+            ciz("categoryMonthlyChart", {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: cats.map(name => ({
+                        label: name,
+                        data: labels.map(l => {
+                            const row = data.categoryMonthly.find(x => x.categoryName === name && x.label === l);
+                            return row ? row.revenue : 0;
+                        })
+                    }))
+                },
+                options: { maintainAspectRatio: false }
+            });
+        }
+            document.getElementById("applyRange").addEventListener("click", yukle);
+            await yukle();
+        }
+        return { dashboard, orders, analytics };  
+ 
+
+   
 })();
