@@ -47,3 +47,143 @@ th, td {
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
+
+body {
+    background: #eef2f8;
+    color: #1f2a44;
+}
+
+main h1, main h3 {
+    color: #15233b;
+    margin-top: 1.25rem;
+}
+
+.aralik {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+    background: #fff;
+    border: 1px solid #dbe3f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 1rem;
+}
+
+    .aralik label {
+        margin: 0;
+        font-size: 13px;
+        color: #5b6b86;
+    }
+
+    .aralik input,
+    .aralik select,
+    main input,
+    main select {
+        border: 1px solid #c9d4e5;
+        border-radius: 8px;
+        padding: 6px 10px;
+        background: #fff;
+    }
+
+main button {
+    background: #3b6fd8;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+}
+
+    main button:hover {
+        background: #2f5bb8;
+    }
+
+#exportCsv {
+    background: #2a9d8f;
+}
+
+    #exportCsv:hover {
+        background: #23867b;
+    }
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.kpi-kart {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0;
+    border: 1px solid #dbe3f0;
+    box-shadow: 0 6px 18px rgba(31, 42, 68, 0.06);
+}
+
+    .kpi-kart strong {
+        display: block;
+        font-size: 1.35rem;
+        color: #3b6fd8;
+        margin-top: 4px;
+    }
+
+.chart-box {
+    background: #fff;
+    border: 1px solid #dbe3f0;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(31, 42, 68, 0.06);
+}
+
+main table {
+    background: #fff;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(31, 42, 68, 0.06);
+}
+
+main thead {
+    background: #15233b;
+    color: #fff;
+}
+
+main tbody tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+main tbody tr:hover {
+    background: #e8f0fe;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+#orderModal {
+    background: #fff;
+    border: 1px solid #dbe3f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    box-shadow: 0 10px 28px rgba(31, 42, 68, 0.12);
+}
+
+.navbar {
+    background: #15233b !important;
+}
+
+    .navbar .navbar-brand,
+    .navbar .nav-link {
+        color: #e8eef8 !important;
+    }
+.chart-box.ortala {
+    max-width: 480px;
+    width: 100%;
+    height: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}

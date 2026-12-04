@@ -2,21 +2,38 @@
     ViewData["Title"] = "Satış Analizi";
 }
 <h3>Satış Analizi</h3>
-
+<div class="aralik">
 <label>Başlangıç<input type="date" id="fromDate" /></label>
 <label>Bitiş<input type="date" id="toDate" /></label>
 <button type="button" id="applyRange">Uygulaa</button>
-
+</div>
 
 <hr />
+<div class="kpi-grid">
+    <p class="kpi-kart">
+        Tekrar Oranı (bu dönem)<br />
+        <span id="repeatHint">---</span>
+        <strong id="repeatRate">------</strong>
+      
+    
+    </p>
+   
 
-<p>Tekrar Oranı (bu dönem)<strong id="repeatRate">------</strong> </p>
-<p id="repeatHint">-----</p>
+
+    </div>
 
 
-<p>Önceki Dönem <strong id="prevRepeatRate">---</strong> </p>
-<p id="prevHint">---</p>
-<div class="chart-box kucuk">
+    <div class="kpi-grid">
+    <p class="kpi-kart">
+        Önceki Dönem<br />
+        <span id="prevHint">---</span>
+        <strong id="prevRepeatRate">---</strong>
+ 
+    </p>
+   </div>
+<
+
+<div class="chart-box genis">
     <canvas id="repeatChart"></canvas>
 </div>
 
@@ -24,13 +41,13 @@
 
 <h3>En çok ciro bırakan müşteriler</h3>
 
-<div class="chart-box kucuk">
+<div class="chart-box genis">
     <canvas id="topCustomersChart"></canvas>
 </div>
 
 <table>
     <thead>
-        <tr><th>Müşteri</th><th>Şehir</th><th>Sipariş</th><th>Cior</th></tr>
+        <tr><th>Müşteri</th><th>Şehir</th><th>Sipariş</th><th>Ciro</th></tr>
     </thead>
     <tbody id="topCustomers"></tbody>
 </table>

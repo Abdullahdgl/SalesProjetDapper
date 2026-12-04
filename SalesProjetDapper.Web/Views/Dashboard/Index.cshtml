@@ -3,39 +3,52 @@
 }
 
 <h1>Satış Özeti</h1>
+<div class="aralik">
 
 <label>Başlangıç : <input type="date" id="fromDate" /> </label>
 <label>Bitiş : <input type="date" id="toDate" /> </label>
 
 <button type="button" id="applyRange">UYGULA</button>
 
-<hr />
 
-<p>Toplam Sipariş <strong id="kpiOrders">-----</strong></p>
-<p>Toplam Ciro <strong id="kpiRevenue">-----</strong></p>
-<p>Toplam Müşteri <strong id="kpiCustomers">-----</strong></p>
-<p>Ortalama Sepeti  <strong id="kpiBasket">-----</strong></p>
+</div>
+
+<hr />
+<div class="kpi-grid">
+    <p class="kpi-kart">Toplam Sipariş <strong id="kpiOrders">-----</strong></p>
+    <p class="kpi-kart">Toplam Ciro <strong id="kpiRevenue">-----</strong></p>
+    <p class="kpi-kart">Toplam Müşteri <strong id="kpiCustomers">-----</strong></p>
+    <p class="kpi-kart">Ortalama Sepeti  <strong id="kpiBasket">-----</strong></p>
+</div>
 
 <hr />
 <h3>Aylık Satış </h3>
-<canvas id="monthlyChart"></canvas>
+<div class="chart-box genis">
+    <canvas id="monthlyChart"></canvas>
+</div>
 
 
 
 <h3>Kategori ilk 10</h3>
-<canvas id="categoryChart"></canvas>
+<div class="chart-box genis">
+    <canvas id="categoryChart"></canvas>
+</div>
 
 
 <h3>Şehir ilk 10</h3>
-<canvas id="cityChart"></canvas>
+<div class="chart-box genis">
+    <canvas id="cityChart"></canvas>
+</div>
 
 
 
 <h3>Sipariş Durumları</h3>
+<div class="chart-box genis">
 <canvas id="statusChart"></canvas>
+</div>
 <hr />
 <h3>En Çok Satan Ürünler</h3>
-<table>
+<table class="table">
     <thead>
         <tr>
             <th>Ürün</th>

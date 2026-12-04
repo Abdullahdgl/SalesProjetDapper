@@ -74,7 +74,8 @@
                         { label: "Ciro", data: data.monthlySales.map(x => x.revenue) },
                         { label: "Sipariş", data: data.monthlySales.map(x => x.orderCount) }
                     ]
-                }
+                },
+                options: { maintainAspectRatio: false }
             });
 
             ciz("categoryChart", {
@@ -82,7 +83,8 @@
                 data: {
                     labels: data.topCategories.map(x => x.name),
                     datasets: [{ label: "Ciro", data: data.topCategories.map(x => x.revenue) }]
-                }
+                },
+                options: { maintainAspectRatio: false }
             });
 
 
@@ -92,7 +94,8 @@
                 data: {
                     labels: data.topCities.map(x => x.name),
                     datasets: [{ label: "Ciro", data: data.topCities.map(x => x.revenue) }]
-                }
+                },
+                options: { maintainAspectRatio: false }
             });
 
 
@@ -102,8 +105,9 @@
                 data: {
                     labels: data.statusBreakdown.map(x => x.status),
                     datasets: [{ data: data.statusBreakdown.map(x => x.count) }]
-                }
+                },
 
+                options: { maintainAspectRatio: false }
             });
             document.getElementById("topProducts").innerHTML = data.topProducts.map(p =>
                 "<tr><td>" + p.name + "</td><td>" + sayi(p.quantity) + "</td><td>" + para(p.revenue) + "</td></tr>"
