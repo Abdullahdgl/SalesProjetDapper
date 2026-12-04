@@ -1,6 +1,6 @@
 # 🚀 ASP.NET Core MVC (.NET 8) SalesPulse — Satış Analiz Paneli
-M&Y Yazılım Eğitim Akademi Danışmanlık bünyesinde aldığım eğitim sürecinde, öğrendiklerimi pratiğe dökerek Dapper ile SQL Server üzerinde çalışan uçtan uca bir satış analiz uygulaması geliştirdim.
-Amacım Entity Framework ile hazır bir CRUD iskeleti kurmak değil; LocalDB üzerindeki SalesPulse veritabanına Dapper ve stored procedure’ler üzerinden giden, KPI, sipariş keşfi ve müşteri analizini tek MVC Web projesinde toplayan sürdürülebilir bir yapı inşa etmekti.
+M&Y Yazılım Eğitim Akademi Danışmanlık bünyesinde aldığım eğitim sürecinde öğrendiklerimi pratiğe dökerek Dapper ve SQL Server ile uçtan uca bir satış analiz uygulaması geliştirdim. Amacım hazır bir CRUD yapısı oluşturmanın ötesine geçerek LocalDB üzerindeki SalesPulse veritabanına Stored Procedure'ler aracılığıyla erişen; KPI, sipariş ve müşteri analizlerini tek bir MVC Web projesinde buluşturan sürdürülebilir bir yapı ortaya koymaktı. Çünkü inanarak ve severek yapılan iş, er ya da geç başarıya ulaşır.
+
 ## 🛠️ Mimari ve Teknik Detaylar
 - **MVC Mimarisi:** ASP.NET Core MVC (.NET 8) standartlarına uygun Controller, Razor View, DTO ve Service ayrımıyla sınıf içi DapperApp.Web düzeninde tek Web projesi kurgulandı.
 - **Veri Erişimi:** ORM yerine Dapper + `Microsoft.Data.SqlClient`; sorgular `CommandDefinition` ve gerekirse `CommandType.StoredProcedure` ile çalıştırıldı.
